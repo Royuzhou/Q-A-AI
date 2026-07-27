@@ -21,8 +21,6 @@ project/
 │
 ├── training/               # 训练模块
 │   ├── train_sft.py        #   SFT 训练（CMRC + Campus）
-│   ├── train_dpo.py        #   DPO 偏好对齐
-│   ├── evaluate.py         #   评估（ROUGE/BERTScore/PPL）
 │   ├── scripts/            #   数据预处理 / 知识库构建
 │   └── data/               #   训练数据
 │
@@ -90,19 +88,6 @@ python train_sft.py --stage 1
 python train_sft.py --stage 2
 ```
 
-### DPO 偏好对齐
-
-```bash
-# 需要先完成 SFT 训练
-python train_dpo.py --sft_model ../models/finetuned
-```
-
-### 评估
-
-```bash
-python evaluate.py --model_path ../models/finetuned --dataset cmrc2018
-```
-
 ### 构建知识库
 
 ```bash
@@ -149,6 +134,3 @@ data: {"token": "", "done": true, "retrieval_used": true, "sources": ["doc1", "d
 | Rank | 8 |
 | Alpha | 16 |
 | Target | q/k/v/o/gate/up/down |
-| LR (SFT) | 2e-4 |
-| LR (DPO) | 5e-7 |
-| Beta (DPO) | 0.1 |

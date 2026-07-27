@@ -1,5 +1,5 @@
 """
-训练配置模块 — 统一管理 SFT/DPO 所有参数
+训练配置模块 — 统一管理 SFT 所有参数
 """
 
 import os
@@ -13,7 +13,6 @@ DATA_DIR = Path(__file__).parent / "data"
 # ==================== 模型路径 ====================
 BASE_MODEL_PATH = str(MODEL_DIR / "base")  # Qwen2.5-3B-Instruct
 OUTPUT_DIR_SFT = str(MODEL_DIR / "finetuned")  # SFT 输出
-OUTPUT_DIR_DPO = str(MODEL_DIR / "finetuned-dpo")  # DPO 输出
 
 # ==================== 数据集路径 ====================
 CMRC_TRAIN = str(DATA_DIR / "raw" / "cmrc2018" / "train")
@@ -62,27 +61,3 @@ SFT_TRAINING_ARGS = {
     "seed": SFT_SEED,
 }
 
-# ==================== DPO 训练参数 ====================
-DPO_CONFIG = {
-    "num_train_epochs": 1,
-    "per_device_train_batch_size": 2,
-    "per_device_eval_batch_size": 2,
-    "gradient_accumulation_steps": 8,
-    "learning_rate": 5e-7,
-    "weight_decay": 0.01,
-    "warmup_ratio": 0.1,
-    "lr_scheduler_type": "cosine",
-    "logging_steps": 10,
-    "save_strategy": "epoch",
-    "eval_strategy": "no",
-    "save_total_limit": 1,
-    "fp16": False,
-    "bf16": False,
-    "max_length": 1024,
-    "beta": 0.1,  # KL penalty
-    "seed": 42,
-}
-
-# ==================== 评估参数 ====================
-EVAL_SPLIT_RATIO = 0.2  # 训练/验证集拆分比例
-EVAL_MAX_SAMPLES = 200  # 评估最大样本数
