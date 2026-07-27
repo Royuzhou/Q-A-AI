@@ -14,17 +14,17 @@ project/
 │   ├── main.py             #   入口
 │   └── config.py           #   统一配置
 │
-├── frontend/               # React 前端（DeepSeek 风格）
+├── frontend/               # React 前端
 │   └── src/
 │       ├── components/     #   ChatInput, ChatMessage, ThinkingBlock, SourceCard
-│       └── hooks/          #   useSSE (SSE 流式 hook)
+│       └── hooks/          #   useSSE
 │
 ├── training/               # 训练模块
-│   ├── train_sft.py        #   SFT 训练（CMRC + Campus）
+│   ├── train_sft.py        #   SFT 训练
+│   ├── train_dpo.py        #   DPO 训练
 │   ├── scripts/            #   数据预处理 / 知识库构建
-│   └── data/               #   训练数据
 │
-├── models/                 # 模型文件（需自行下载或训练）
+├── models/                 # 模型文件
 │   ├── base/               #   Qwen2.5-3B-Instruct
 │   ├── finetuned/          #   SFT LoRA 权重
 │   └── embedding/          #   BGE-base-zh-v1.5
@@ -70,29 +70,6 @@ npm run dev
 ### 4. 开始对话
 
 在浏览器打开 `http://localhost:5173`，输入校园相关问题即可。
-
----
-
-## 🔧 训练
-
-### SFT 训练
-
-```bash
-cd training
-pip install -r requirements.txt
-
-# 阶段1: CMRC2018 阅读理解
-python train_sft.py --stage 1
-
-# 阶段2: 校园问答风格
-python train_sft.py --stage 2
-```
-
-### 构建知识库
-
-```bash
-python scripts/build_kb.py --docs <你的文档目录>
-```
 
 ---
 
